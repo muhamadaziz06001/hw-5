@@ -20,22 +20,18 @@ switch (true) {
 }
 
 
-let pr = prompt("Введите число");
+let num2 = prompt("Введите число");
 
-let pm = Number(pr);
+let pr =
+  num2 === null || num2.trim() === ""
+    ? "Вы ничего не ввели"
+    : Number(num2) !== Number(num2)
+    ? "Введите только числа"
+    : Number(num2) % 2 === 0
+    ? "Четное"
+    : "Нечетное";
 
-if (isNaN(pm) || pr === "") {
-    alert("Введите только числа");
-} 
-else if ( pr === null || pr.trim() === "") {
-    alert("Вы ничего не ввели");
-}
-else if (pm % 2 === 0) {
-    alert("Четное");
-} 
-else {
-    alert("Нечетное");
-}
+alert(pr);
 
 
 
